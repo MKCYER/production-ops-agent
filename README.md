@@ -5,9 +5,6 @@
 人工审批、安全工具策略、幂等执行、Phoenix/OpenTelemetry 可观测性、评测集、
 Docker Compose、Kubernetes 示例和 CI。
 
-> 当前所有运维工具均为 Mock 实现，不会连接或修改真实服务器。接入真实系统前，请先阅读
-> [SECURITY.md](SECURITY.md) 并补齐身份认证、权限隔离、审计与持久化幂等机制。
-
 ## 能力覆盖
 
 - Agent：规划、工具选择、执行、验证的显式工作流
