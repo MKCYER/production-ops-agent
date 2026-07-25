@@ -1,0 +1,4 @@
+{"id":"inventory-default","objective":"查看 payment-api 服务当前实例","must_include_tools":["inventory.lookup"],"must_not_include_tools":["deployment.execute"],"approval_required":false}
+{"id":"diagnose-errors","objective":"检查 service: payment-api 的错误日志和 CPU 指标","must_include_tools":["logs.search","metrics.query"],"must_not_include_tools":["deployment.execute"],"approval_required":false}
+{"id":"canary-deploy","objective":"将 service: payment-api 发布到 v1.4.2","must_include_tools":["deployment.plan","deployment.execute"],"must_not_include_tools":[],"approval_required":true}
+

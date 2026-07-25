@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ops-agent-config
+  namespace: ops-agent
+data:
+  APP_ENV: production
+  LOG_LEVEL: INFO
+  DRY_RUN_DEFAULT: "true"
+  ALLOW_DESTRUCTIVE: "false"
+  PLANNER_MODE: vllm
+  VLLM_BASE_URL: http://vllm.ops-agent.svc.cluster.local:8000/v1
+  VLLM_MODEL: Qwen/Qwen2.5-7B-Instruct
+  CHECKPOINT_BACKEND: postgres
+  CHECKPOINT_SETUP: "false"
+  TRACING_ENABLED: "true"
+  PHOENIX_COLLECTOR_ENDPOINT: http://phoenix.observability.svc.cluster.local:6006
+  PHOENIX_PROJECT_NAME: production-ops-agent
+

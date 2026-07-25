@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "production-ops-agent"
+version = "0.1.0"
+description = "A production-oriented operations agent using LangGraph and a local vLLM endpoint."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Yuqing Li" }]
+dependencies = [
+  "arize-phoenix-otel>=0.16.0",
+  "fastapi>=0.115",
+  "langgraph>=1.0",
+  "langgraph-checkpoint-postgres>=3.0",
+  "openai>=1.68",
+  "openinference-instrumentation-langchain>=0.1.30",
+  "openinference-instrumentation-openai>=0.1.30",
+  "psycopg[binary,pool]>=3.2",
+  "uvicorn[standard]>=0.34",
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx>=0.28",
+  "pytest>=8.3",
+  "pytest-cov>=6.0",
+  "ruff>=0.11",
+]
+gateway = ["litellm[proxy]>=1.63"]
+
+[project.scripts]
+production-ops-agent = "production_ops_agent.api:main"
+ops-agent-eval = "production_ops_agent.evals.runner:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/production_ops_agent"]
+
+[tool.pytest.ini_options]
+addopts = "-q --cov=production_ops_agent --cov-report=term-missing"
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+

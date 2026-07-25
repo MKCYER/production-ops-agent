@@ -1,0 +1,16 @@
+model_list:
+  - model_name: local-ops-model
+    litellm_params:
+      model: openai/os.environ/VLLM_MODEL
+      api_base: os.environ/VLLM_BASE_URL
+      api_key: os.environ/VLLM_API_KEY
+
+router_settings:
+  routing_strategy: simple-shuffle
+  num_retries: 2
+  timeout: 60
+
+litellm_settings:
+  drop_params: true
+  request_timeout: 60
+
