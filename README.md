@@ -174,17 +174,3 @@ src/production_ops_agent/
 详细设计见 [ARCHITECTURE.md](docs/ARCHITECTURE.md)，针对性学习路径见
 [LEARNING_PATH.md](docs/LEARNING_PATH.md)。
 
-## 7. 推送到你的 GitHub
-
-```bash
-git init
-git add .
-git commit -m "feat: bootstrap production ops agent"
-git branch -M main
-git remote add origin https://github.com/YOUR_NAME/production-ops-agent.git
-git push -u origin main
-```
-
-提交前建议把 README 中的演示截图、你的实际评测结果和技术取舍补充进去，这三部分最能
-证明你不只是调用模型 API，而是理解 Agent 的状态、风险与生产工程。
-
